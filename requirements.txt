@@ -1,0 +1,11 @@
+streamlit
+streamlit-extras
+pdfplumber
+requests
+beautifulsoup4
+sentence-transformers
+faiss-cpu
+groq
+plotly
+fpdf2
+python-dotenv
