@@ -116,15 +116,22 @@ def extract_claims(resume_text):
     client = Groq(api_key=api_key)
     truncated = resume_text[:3500]
 
-    prompt = f"""You are a resume analyst. Extract ALL technical claims from this resume.
-For each claim, return a JSON object with:
+    prompt = f"""You are a STRICT technical resume analyst. Extract ONLY core technical claims, specific projects, measurable metrics, and DSA achievements from this resume.
+
+STRICT RULES:
+1. IGNORE non-technical claims (e.g. GPA, course names, degrees, university names, soft skills like "team player", "leadership").
+2. IGNORE contact info, hobbies, and generic background summaries.
+3. ONLY extract hard technical skills, specific projects built, tools/frameworks used, algorithms/data structures achievements, or concrete technical metrics.
+4. DO NOT extract anything that is not directly verifiable via code repositories or technical profiles.
+
+For each valid technical claim, return a JSON object with:
 - "claim": the specific claim text
 - "category": one of "project", "skill", "metric", "tool", "achievement", "dsa"
 
 Return ONLY a valid JSON array of objects. Example format:
 [
-  {{"claim": "Built a REST API using Flask", "category": "project"}},
-  {{"claim": "Proficient in Python", "category": "skill"}}
+  {{"claim": "Built a REST API using Flask and PostgreSQL", "category": "project"}},
+  {{"claim": "Proficient in Python, C++, and JavaScript", "category": "skill"}}
 ]
 
 Resume:
@@ -138,7 +145,7 @@ Resume:
                 messages=[
                     {
                         "role": "system",
-                        "content": "You extract resume claims into JSON. Always respond with a JSON array of objects, each having 'claim' and 'category' keys. No other text.",
+                        "content": "You are a STRICT technical resume analyst. You ONLY extract hard technical claims, projects, tools, and metrics. You completely ignore GPA, degrees, soft skills, and generic info. Always respond with a JSON array of objects, each having 'claim' and 'category' keys. No other text.",
                     },
                     {"role": "user", "content": prompt},
                 ],
