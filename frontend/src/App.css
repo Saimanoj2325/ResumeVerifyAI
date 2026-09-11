@@ -1,0 +1,23 @@
+/* Application-level overrides live here. Component styling uses Tailwind utilities. */
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #9b8fff;
+  outline-offset: 3px;
+}
+
+@media print {
+  .glass-panel {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border-color: #d7d9e0 !important;
+    background: #fff !important;
+    color: #111827 !important;
+  }
+}
