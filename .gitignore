@@ -22,3 +22,9 @@ __pycache__/
 # Project specific
 resumeverify_report.pdf
 *.pdf
+.coverage
+.pytest_cache/
+data/cache/*
+data/indices/*
+backend/data/cache/*
+backend/data/indices/*
